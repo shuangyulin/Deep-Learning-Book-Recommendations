@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.CainixihuanDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.CainixihuanEntity" id="cainixihuanMap">
+        <result property="tushumingcheng" column="tushumingcheng"/>
+        <result property="tushufenlei" column="tushufenlei"/>
+        <result property="tupian" column="tupian"/>
+        <result property="tushubianhao" column="tushubianhao"/>
+        <result property="zuozhe" column="zuozhe"/>
+        <result property="chubanshe" column="chubanshe"/>
+        <result property="tuijiancishu" column="tuijiancishu"/>
+        <result property="yucepingfen" column="yucepingfen"/>
+        <result property="dianjilv" column="dianjilv"/>
+        <result property="tushujianjie" column="tushujianjie"/>
+        <result property="userid" column="userid"/>
+        <result property="clicktime" column="clicktime"/>
+        <result property="clicknum" column="clicknum"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.CainixihuanVO" >
+		SELECT * FROM cainixihuan  cainixihuan         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.CainixihuanVO" >
+		SELECT  cainixihuan.* FROM cainixihuan  cainixihuan 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.CainixihuanView" >
+
+		SELECT  cainixihuan.* FROM cainixihuan  cainixihuan 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.CainixihuanView" >
+		SELECT * FROM cainixihuan  cainixihuan <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
